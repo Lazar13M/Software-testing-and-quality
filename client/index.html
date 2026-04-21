@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Library Management System</h1>
+        <nav>
+            <button class="nav-btn active" data-section="books">Books</button>
+            <button class="nav-btn" data-section="members">Members</button>
+            <button class="nav-btn" data-section="loans">Loans</button>
+            <button class="nav-btn" data-section="reservations">Reservations</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Books Section -->
+        <section id="books" class="section active">
+            <div class="section-header">
+                <h2>Books</h2>
+                <div class="actions">
+                    <input type="text" id="book-search" placeholder="Search books...">
+                    <button id="btn-search-books" class="btn">Search</button>
+                    <button id="btn-show-available" class="btn">Show Available</button>
+                    <button id="btn-show-all-books" class="btn">Show All</button>
+                    <button id="btn-add-book" class="btn btn-primary">+ Add Book</button>
+                </div>
+            </div>
+            <div id="books-list" class="card-grid"></div>
+        </section>
+
+        <!-- Members Section -->
+        <section id="members" class="section">
+            <div class="section-header">
+                <h2>Members</h2>
+                <button id="btn-add-member" class="btn btn-primary">+ Add Member</button>
+            </div>
+            <div id="members-list" class="card-grid"></div>
+        </section>
+
+        <!-- Loans Section -->
+        <section id="loans" class="section">
+            <div class="section-header">
+                <h2>Loans</h2>
+                <div class="actions">
+                    <select id="loan-member-select">
+                        <option value="">Select Member</option>
+                    </select>
+                    <button id="btn-active-loans" class="btn">Active Loans</button>
+                    <button id="btn-loan-history" class="btn">Loan History</button>
+                    <button id="btn-borrow-book" class="btn btn-primary">+ Borrow Book</button>
+                </div>
+            </div>
+            <div id="loans-list" class="card-grid"></div>
+        </section>
+
+        <!-- Reservations Section -->
+        <section id="reservations" class="section">
+            <div class="section-header">
+                <h2>Reservations</h2>
+                <div class="actions">
+                    <select id="reservation-book-select">
+                        <option value="">Select Book</option>
+                    </select>
+                    <button id="btn-view-queue" class="btn">View Queue</button>
+                    <button id="btn-reserve-book" class="btn btn-primary">+ Reserve Book</button>
+                </div>
+            </div>
+            <div id="reservations-list" class="card-grid"></div>
+        </section>
+    </main>
+
+    <!-- Modal -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title"></h3>
+                <button id="modal-close" class="btn-close">&times;</button>
+            </div>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="utils.js"></script>
+    <script src="books.js"></script>
+    <script src="members.js"></script>
+    <script src="loans.js"></script>
+    <script src="reservations.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
